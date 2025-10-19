@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نظام شؤون المقيمين الإلكتروني</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Cairo", sans-serif;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        background: #f5f5f5;
+      }
+
+      /* ====== الهيدر ====== */
+      .header {
+        background-color: #182c1e;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+        font-size: 18px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      /* نص مرحبا */
+      .welcome {
+        font-size: 20px; /* تم تصغير الحجم */
+        font-weight: bold;
+      }
+
+      /* العنوان في الوسط */
+      .title {
+        text-align: center;
+        flex: 1;
+      }
+
+      .title h1 {
+        font-size: 28px;
+        font-weight: bold;
+        margin: 0;
+      }
+
+      .title p {
+        font-size: 16px;
+        margin: 0;
+        color: #ddd;
+      }
+
+      /* زر تسجيل الخروج */
+      .logout-btn {
+        background-color: white;
+        color: #182c1e;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 16px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .logout-btn:hover {
+        background-color: #182c1e;
+        color: white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      /* زر القائمة (4 شرطات) */
+      .menu-btn {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+        margin-left: 10px;
+      }
+
+      .menu-list {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0; /* تظهر على اليسار */
+        background: white;
+        color: #182c1e;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        list-style: none;
+        padding: 10px 0;
+        min-width: 180px;
+        text-align: right;
+        z-index: 1000;
+      }
+
+      .menu-list li {
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+      }
+
+      .menu-list li:hover {
+        background: #0d6630;
+        color: white;
+      }
+
+      .menu-list hr {
+        margin: 6px 0;
+        border: none;
+        border-top: 1px solid #ddd;
+      }
+
+      /* الشعار */
+      .logo-top {
+        text-align: right;
+        margin-top: 140px; /* ترك مسافة أسفل الهيدر */
+        padding: 0 40px;
+        width: 100%;
+      }
+
+      .logo-top img {
+        height: 200px;
+        width: auto;
+      }
+
+      /* صندوق تسجيل الدخول */
+      .wrapper {
+        width: 90%;
+        max-width: 500px;
+        background: #182c1e;
+        color: #fff;
+        border-radius: 15px;
+        padding: 40px 50px;
+        margin-top: 30px;
+        box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.25);
+      }
+
+      .wrapper h1 {
+        font-size: 34px;
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: bold;
+      }
+
+      .input-box {
+        width: 100%;
+        height: 55px;
+        margin: 20px 0;
+        position: relative;
+      }
+
+      .input-box input {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 40px;
+        font-size: 18px;
+        font-weight: 500;
+        color: #fff;
+        padding: 0 45px 0 20px;
+        text-align: right;
+      }
+
+      .input-box input::placeholder {
+        color: #e0e0e0;
+        font-size: 17px;
+      }
+
+      .input-box i {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #fff;
+        font-size: 20px;
+      }
+
+      .remember-forgot {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        margin: -10px 0 15px;
+      }
+
+      .remember-forgot label input {
+        accent-color: #fff;
+        margin-right: 3px;
+      }
+
+      .remember-forgot a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .remember-forgot a:hover {
+        text-decoration: underline;
+      }
+
+      .btn {
+        width: 100%;
+        height: 50px;
+        background: #fff;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        color: #333;
+        font-size: 18px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #ddd;
+      }
+
+      .register-link {
+        font-size: 14px;
+        text-align: center;
+        margin: 15px 0 10px;
+      }
+
+      .register-link p a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .register-link p a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- الهيدر -->
+    <div class="header">
+      <div class="welcome">مرحبا العميد ضويحي بن وبدان السهلي</div>
+      <div class="title">
+        <h1>نظام شؤون المقيمين الإلكتروني</h1>
+        <p>المديرية العامة الجوازات</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <!-- زر القائمة (4 شرطات) -->
+        <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+        <button class="logout-btn" onclick="window.location.href='index.html'">
+          <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
+        </button>
+      </div>
+      <ul class="menu-list" id="menuList">
+        <li>الدعم والمساعدة</li>
+        <li>English</li>
+        <hr />
+        <li id="increase">A+</li>
+        <li id="decrease">A−</li>
+      </ul>
+    </div>
+
+    <!-- الشعار -->
+    <div class="logo-top">
+      <img src="المديرية-العامة-للجوازات.png" alt="شعار" />
+    </div>
+
+    <!-- صندوق تسجيل الدخول -->
+    <div class="wrapper">
+      <form action="page3.html" method="get">
+        <h1>تسجيل الدخول</h1>
+
+        <div class="input-box">
+          <input
+            type="text"
+            name="username"
+            placeholder="اسم المستخدم"
+            required
+          />
+          <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="password"
+            name="password"
+            placeholder="كلمة المرور"
+            required
+          />
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <div class="remember-forgot">
+          <label><input type="checkbox" /> تذكرني</label>
+          <a href="#">هل نسيت كلمة المرور؟</a>
+        </div>
+
+        <button type="submit" class="btn">تسجيل الدخول</button>
+
+        <div class="register-link">
+          <p>ليس لديك حساب؟ <a href="#">سجل الآن</a></p>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      // القائمة (4 شرطات)
+      const menuBtn = document.querySelector(".menu-btn");
+      const menuList = document.getElementById("menuList");
+
+      menuBtn.addEventListener("click", () => {
+        menuList.style.display =
+          menuList.style.display === "block" ? "none" : "block";
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!menuBtn.contains(e.target) && !menuList.contains(e.target)) {
+          menuList.style.display = "none";
+        }
+      });
+
+      let currentFontSize = 16;
+      document.getElementById("increase")?.addEventListener("click", () => {
+        currentFontSize += 1;
+        document.body.style.fontSize = currentFontSize + "px";
+      });
+      document.getElementById("decrease")?.addEventListener("click", () => {
+        currentFontSize -= 1;
+        document.body.style.fontSize = currentFontSize + "px";
+      });
+    </script>
+  </body>
+</html>
